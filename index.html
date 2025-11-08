@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Perpustakaan Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- HALAMAN LOGIN -->
+    <!-- Halaman pertama yang muncul untuk login Admin atau User -->
+    <!-- ============================================ -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <svg class="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <h1>Perpustakaan Online</h1>
+                <p>Silakan pilih jenis login</p>
+            </div>
+            
+            <div class="login-cards">
+                <!-- Card Login Admin -->
+                <div class="login-card" onclick="loginAsAdmin()">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <h2>Admin</h2>
+                    <p>Kelola buku dan data peminjam</p>
+                    <button class="btn btn-primary">Login Admin</button>
+                </div>
+                
+                <!-- Card Login User -->
+                <div class="login-card" onclick="loginAsUser()">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <h2>User</h2>
+                    <p>Pinjam dan kembalikan buku</p>
+                    <button class="btn btn-success">Login User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- DASHBOARD ADMIN -->
+    <!-- Halaman untuk admin mengelola buku dan peminjam -->
+    <!-- ============================================ -->
+    <div id="adminDashboard" class="page">
+        <!-- Header Admin -->
+        <div class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-left">
+                        <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <div>
+                            <h1>Dashboard Admin</h1>
+                            <p>Kelola Perpustakaan</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container main-content">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-blue" onclick="switchAdminTab('books')">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Total Buku</p>
+                            <p class="stat-value" id="adminTotalBooks">0</p>
+                            <p class="stat-hint">Klik untuk lihat daftar buku</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-green" onclick="switchAdminTab('borrowers')">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Daftar Peminjam</p>
+                            <p class="stat-value" id="adminActiveBorrowers">0</p>
+                            <p class="stat-hint">Klik untuk lihat detail</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-yellow" onclick="switchAdminTab('borrowers')">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Menunggu ACC</p>
+                            <p class="stat-value" id="adminPendingCount">0</p>
+                            <p class="stat-hint" id="adminPendingDetail">0 pinjam, 0 kembali</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-purple" onclick="switchAdminTab('statistics')">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Statistik Buku</p>
+                            <p class="stat-value" id="adminTotalBorrowings">0</p>
+                            <p class="stat-hint">Klik untuk lihat populer buku</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="books" onclick="switchAdminTab('books')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Daftar Buku
+                </button>
+                <button class="tab-btn" data-tab="borrowers" onclick="switchAdminTab('borrowers')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Daftar Peminjam
+                </button>
+                <button class="tab-btn" data-tab="statistics" onclick="switchAdminTab('statistics')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                    Statistik
+                </button>
+            </div>
+
+            <!-- Tab Content: Daftar Buku -->
+            <div id="adminBooksTab" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Daftar Buku</h2>
+                        <button class="btn btn-primary" onclick="showAddBookModal()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Tambah Buku
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Cover</th>
+                                    <th>Judul Buku</th>
+                                    <th>Penulis</th>
+                                    <th>Kategori</th>
+                                    <th>Stok</th>
+                                    <th class="text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBooksTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Daftar Peminjam -->
+            <div id="adminBorrowersTab" class="tab-content">
+                <!-- Section: Menunggu ACC Peminjaman -->
+                <div id="pendingBorrowSection" class="card mb-6">
+                    <div class="alert alert-warning">
+                        <h3 class="alert-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Menunggu ACC Peminjaman Buku (<span id="pendingBorrowCount">0</span>)
+                        </h3>
+                        <div id="pendingBorrowList" class="pending-list"></div>
+                    </div>
+                </div>
+
+                <!-- Section: Menunggu ACC Pengembalian -->
+                <div id="pendingReturnSection" class="card mb-6">
+                    <div class="alert alert-info">
+                        <h3 class="alert-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            Menunggu ACC Pengembalian Buku (<span id="pendingReturnCount">0</span>)
+                        </h3>
+                        <div id="pendingReturnList" class="pending-list"></div>
+                    </div>
+                </div>
+
+                <!-- Section: Peminjam Aktif -->
+                <div class="card mb-6">
+                    <div class="card-header">
+                        <h2>Peminjam Aktif</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Peminjam</th>
+                                    <th>Judul Buku</th>
+                                    <th>Tanggal Pinjam</th>
+                                    <th>Tanggal Kembali</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activeBorrowersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section: Riwayat Semua Peminjam -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Riwayat Semua Peminjam</h2>
+                        <div class="filter-group">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                            <select id="borrowerFilter" onchange="filterBorrowers()">
+                                <option value="all">Semua</option>
+                                <option value="pending">Menunggu ACC Pinjam</option>
+                                <option value="active">Peminjam Aktif</option>
+                                <option value="returned">Sudah Dikembalikan</option>
+                            </select>
+                            <button class="btn btn-outline btn-sm" onclick="resetBorrowerFilter()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="1 4 1 10 7 10"></polyline>
+                                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                </svg>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Peminjam</th>
+                                    <th>Judul Buku</th>
+                                    <th>Tanggal Pinjam</th>
+                                    <th>Tanggal Kembali</th>
+                                    <th>Status</th>
+                                    <th class="text-right">Info</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allBorrowersTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Statistik -->
+            <div id="adminStatisticsTab" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Buku Paling Populer</h2>
+                        <p class="text-muted">Berdasarkan jumlah peminjaman</p>
+                    </div>
+                    <div id="statisticsChart" class="statistics-chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- DASHBOARD USER -->
+    <!-- Halaman untuk user melihat dan meminjam buku -->
+    <!-- ============================================ -->
+    <div id="userDashboard" class="page">
+        <!-- Header User -->
+        <div class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-left">
+                        <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <div>
+                            <h1>Dashboard User</h1>
+                            <p>Selamat datang, <span id="currentUserName">User</span></p>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <!-- Bell Notification Button -->
+                        <button class="btn btn-outline btn-icon" onclick="toggleNotificationPanel()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <span id="notificationBadge" class="notification-badge">0</span>
+                        </button>
+                        <button class="btn btn-outline" onclick="logout()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container main-content">
+            <!-- Reminder Alert -->
+            <div id="reminderAlert" class="alert alert-warning mb-6" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                    <strong>Pengingat Pengembalian!</strong>
+                    <p id="reminderMessage"></p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="showBorrowedView()">Lihat Detail</button>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-green" onclick="scrollToCatalog()">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Total Buku Tersedia</p>
+                            <p class="stat-value" id="userTotalBooks">0</p>
+                            <p class="stat-hint">Klik untuk lihat koleksi</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-blue" onclick="showBorrowedView()">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Buku Dipinjam</p>
+                            <p class="stat-value" id="userBorrowedBooks">0</p>
+                            <p class="stat-hint">Klik untuk lihat detail</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-yellow" onclick="showPendingView()">
+                    <div class="stat-content">
+                        <div>
+                            <p class="stat-label">Menunggu Persetujuan</p>
+                            <p class="stat-value" id="userPendingBooks">0</p>
+                            <p class="stat-hint">Klik untuk lihat status</p>
+                        </div>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main View: Katalog Buku -->
+            <div id="userMainView">
+                <!-- Search Bar -->
+                <div class="card mb-6">
+                    <div class="search-container">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="bookSearch" placeholder="Cari buku berdasarkan judul, penulis, atau kategori..." oninput="filterUserBooks()">
+                    </div>
+                </div>
+
+                <!-- Books Grid -->
+                <div>
+                    <h2 class="section-title">Katalog Buku</h2>
+                    <div id="userBooksGrid" class="books-grid"></div>
+                </div>
+            </div>
+
+            <!-- Borrowed View: Buku yang Dipinjam -->
+            <div id="userBorrowedView" style="display: none;">
+                <button class="btn btn-outline mb-6" onclick="showMainView()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <strong>Kembali</strong>
+                </button>
+
+
+                <h2 class="section-title">Sedang Dipinjam</h2>
+                <div id="borrowedBooksGrid" class="books-grid mb-6"></div>
+
+                <hr class="separator">
+
+                <div class="card">
+                    <h2 class="section-title">Riwayat Peminjaman</h2>
+                    <div id="borrowingHistory" class="history-list"></div>
+                </div>
+            </div>
+
+            <!-- Pending View: Menunggu Persetujuan -->
+            <div id="userPendingView" style="display: none;">
+                <button class="btn btn-outline mb-6" onclick="showMainView()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Kembali
+                </button>
+
+                <h2 class="section-title">Menunggu Persetujuan</h2>
+                <div id="pendingRequestsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: Tambah/Edit Buku (Admin) -->
+    <!-- ============================================ -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="bookModalTitle">Tambah Buku</h2>
+                <button class="modal-close" onclick="closeBookModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Judul Buku</label>
+                    <input type="text" id="bookTitle" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Penulis</label>
+                    <input type="text" id="bookAuthor" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <input type="text" id="bookCategory" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Stok</label>
+                    <input type="number" id="bookStock" class="form-control" min="0">
+                </div>
+                <div class="form-group">
+                    <label>URL Cover Buku</label>
+                    <input type="text" id="bookCover" class="form-control" placeholder="https://...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeBookModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveBook()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODAL: Pinjam Buku (User) -->
+    <!-- ============================================ -->
+    <div id="borrowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Form Peminjaman Buku</h2>
+                <button class="modal-close" onclick="closeBorrowModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Judul Buku</label>
+                    <input type="text" id="borrowBookTitle" class="form-control" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Nama Peminjam</label>
+                    <input type="text" id="borrowUserName" class="form-control" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Pinjam</label>
+                    <input type="date" id="borrowDate" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Kembali</label>
+                    <input type="date" id="returnDate" class="form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeBorrowModal()">Batal</button>
+                <button class="btn btn-success" onclick="submitBorrowRequest()">Kirim Permohonan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PANEL: Notifikasi (User) -->
+    <!-- Panel samping untuk menampilkan notifikasi -->
+    <!-- ============================================ -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h2>Notifikasi</h2>
+            <div>
+                <button class="btn btn-sm btn-outline" onclick="markAllAsRead()">Tandai Semua Dibaca</button>
+                <button class="btn-close" onclick="toggleNotificationPanel()">&times;</button>
+            </div>
+        </div>
+        <div class="notification-body">
+            <!-- Notifikasi Baru -->
+            <div id="newNotificationsSection">
+                <h3 class="notification-section-title">Notifikasi Baru</h3>
+                <div id="newNotificationsList"></div>
+            </div>
+
+            <!-- Riwayat Notifikasi -->
+            <hr class="separator">
+            <div id="readNotificationsSection">
+                <h3 class="notification-section-title">Riwayat Notifikasi</h3>
+                <div id="readNotificationsList"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyNotifications" style="display: none;">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <p>Belum ada notifikasi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
